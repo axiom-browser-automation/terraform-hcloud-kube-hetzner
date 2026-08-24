@@ -65,6 +65,9 @@ resource "hcloud_server" "server" {
       ssh_keys,
       user_data,
       image,
+      # --- AXIOM FORK (see FORK.md): keep out-of-band delete/rebuild protection ---
+      delete_protection,
+      rebuild_protection,
     ]
   }
 
