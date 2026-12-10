@@ -1012,6 +1012,14 @@ cloudinit_write_files_common = <<EOT
   encoding: base64
   path: /etc/rancher/k3s/registries.yaml
 %{endif}
+
+# --- AXIOM FORK: root's authorized_keys is exactly the configured keys. cloud-init's ssh module
+# appends to the file the image already has, and the image keeps the key it was built with;
+# write_files runs before that module, so the file starts from these keys alone.
+- content: ${base64encode(format("%s\n", join("\n", [for k in concat([var.ssh_public_key], var.ssh_additional_public_keys) : trimspace(k)])))}
+  encoding: base64
+  path: /root/.ssh/authorized_keys
+  permissions: '0600'
 EOT
 
 cloudinit_runcmd_common = <<EOT
