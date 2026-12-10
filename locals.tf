@@ -9,6 +9,8 @@ locals {
 
   # if given as a variable, we want to use the given token. This is needed to restore the cluster
   k3s_token = var.k3s_token == null ? random_password.k3s_token.result : var.k3s_token
+  # AXIOM FORK: the token agents join with (k3s_agent_token in variables.tf).
+  k3s_agent_token = var.k3s_agent_token == null ? local.k3s_token : var.k3s_agent_token
 
   ccm_version    = var.hetzner_ccm_version != null ? var.hetzner_ccm_version : data.github_release.hetzner_ccm[0].release_tag
   csi_version    = length(data.github_release.hetzner_csi) == 0 ? var.hetzner_csi_version : data.github_release.hetzner_csi[0].release_tag

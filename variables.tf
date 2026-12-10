@@ -11,6 +11,16 @@ variable "k3s_token" {
   default     = null
 }
 
+# --- AXIOM FORK: a join token for agents separate from the server token. Agents and autoscaled
+# nodes join with it and the control planes accept it as their agent-token, so an agent never
+# holds the server token. Null keeps upstream behaviour: agents join with k3s_token.
+variable "k3s_agent_token" {
+  description = "k3s agent token: agents join with it, the control planes accept it (agent-token). Null: agents use k3s_token."
+  type        = string
+  sensitive   = true
+  default     = null
+}
+
 variable "microos_x86_snapshot_id" {
   description = "MicroOS x86 snapshot ID to be used. Per default empty, the most recent image created using createkh will be used"
   type        = string
