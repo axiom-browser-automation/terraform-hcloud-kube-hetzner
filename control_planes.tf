@@ -127,6 +127,8 @@ locals {
       ], var.additional_tls_sans)
     },
     local.etcd_s3_snapshots,
+    # AXIOM FORK: the control planes accept the agents' own token (k3s_agent_token).
+    var.k3s_agent_token == null ? {} : { agent-token = var.k3s_agent_token },
     var.control_planes_custom_config
   ) }
 }
